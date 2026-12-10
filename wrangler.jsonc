@@ -1,0 +1,16 @@
+// Cloudflare Workers (static assets only): serves the static site in out/.
+// Zone 1 (engine). Every client repo uses this file unchanged: Workers Builds
+// replaces "name" with the Worker name chosen in the Cloudflare dashboard.
+// public/_headers and the generated public/_redirects are copied into out/
+// and applied by Cloudflare. See docs/DEPLOY_CLOUDFLARE.md.
+{
+  "name": "portfolio-engine",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "directory": "./out",
+    // Unknown URLs get out/404.html with a real 404 status.
+    "not_found_handling": "404-page",
+    // Matches next.config trailingSlash: true ("/bn" → "/bn/").
+    "html_handling": "auto-trailing-slash"
+  }
+}
